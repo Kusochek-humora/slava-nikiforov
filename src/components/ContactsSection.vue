@@ -59,6 +59,7 @@ const contacts = [
   opacity: 0.8;
 }
 .contacts__list a {
+  overflow-wrap: anywhere; /* длинный e-mail не распирает экран */
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }

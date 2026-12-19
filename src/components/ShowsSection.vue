@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import ShowCard from './ShowCard.vue';
+import PosterModal from './PosterModal.vue';
 import guyImg from '../assets/guy.png';
 import type { Show } from '../types';
 
 const props = defineProps<{ shows: Show[] }>();
 
+// Временно показываем только концерты с афишей. Вернуть все: false.
+const ONLY_WITH_POSTER = true;
+const visibleShows = computed(() => (ONLY_WITH_POSTER ? props.shows.filter((s) => s.poster) : props.shows));
+
 const list = ref<HTMLElement>();
+const active = ref<Show | null>(null); // афиша в модальном окне
 const reveal = ref(false); // без JS/IO карточки остаются видимыми
 let io: IntersectionObserver | undefined;
 
@@ -46,7 +52,7 @@ watch(() => props.shows, () => nextTick(observe));
       <h2 id="shows-title" class="section-title shows__title">стендап тур</h2>
 
       <div ref="list" class="shows__list">
-        <ShowCard v-for="s in shows" :key="s.id" :show="s" />
+        <ShowCard v-for="s in visibleShows" :key="s.id" :show="s" @expand="active = $event" />
       </div>
 
       <div class="shows__sub">
@@ -54,6 +60,7 @@ watch(() => props.shows, () => nextTick(observe));
         <a class="btn btn--solid" href="https://t.me/nikiforovstandup" target="_blank" rel="noopener">подписаться</a>
       </div>
     </div>
+    <PosterModal :show="active" @close="active = null" />
   </section>
 </template>
 

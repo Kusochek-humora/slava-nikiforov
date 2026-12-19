@@ -125,6 +125,11 @@ import MobileMenu from './MobileMenu.vue';
     object-fit: contain;
     justify-self: center;
     align-self: center;
+    /* чуть крупнее вписанной картинки; лишнее по краям обрезает .hero (overflow: hidden) */
+    transform: scale(1.4);
+    /* под заголовком и бургером, чтобы белый фон гифки их не перекрывал */
+    position: relative;
+    z-index: -1;
   }
 }
 </style>

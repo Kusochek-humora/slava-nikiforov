@@ -3,7 +3,11 @@ import { ref } from 'vue';
 import type { Show } from '../types';
 import { formatDate } from '../utils/format';
 
+// Временно скрываем заметку (notion). Вернуть: true.
+const SHOW_NOTES = false;
+
 const props = defineProps<{ show: Show }>();
+const emit = defineEmits<{ expand: [show: Show] }>();
 
 // «Копировать»: город, дата и время, адрес и ссылка на билет — одним текстом
 const copied = ref(false);
@@ -34,6 +38,11 @@ async function copy() {
   <article class="card">
     <div class="card__poster">
       <img v-if="show.poster" :src="show.poster" :alt="`Афиша: ${show.city}`" loading="lazy" draggable="false" />
+      <button v-if="show.poster" type="button" class="card__expand" aria-label="Открыть афишу крупно" title="Расширить" @click="emit('expand', show)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
       <div v-else class="card__stub"><span>{{ show.city }}</span></div>
     </div>
 
@@ -51,7 +60,7 @@ async function copy() {
           <dt class="sr">Начало</dt>
           <dd>начало {{ show.time }}</dd>
         </div>
-        <div v-if="show.note" class="row row--note">
+        <div v-if="SHOW_NOTES && show.note" class="row row--note">
           <dt class="sr">Заметка</dt>
           <dd>{{ show.note }}</dd>
         </div>
@@ -82,9 +91,34 @@ async function copy() {
   border-top: 0;
 }
 .card__poster {
+  position: relative;
   aspect-ratio: 4 / 5;
-  border: var(--line) solid var(--white);
   overflow: hidden;
+}
+.card__expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: rgb(0 0 0 / 0.55);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.card__expand svg {
+  width: 14px;
+  height: 14px;
+}
+.card__expand:hover,
+.card__expand:focus-visible {
+  background: var(--white);
+  color: var(--teal);
 }
 .card__poster img {
   width: 100%;
@@ -159,9 +193,11 @@ async function copy() {
   clip-path: inset(50%);
 }
 
+/* телефон: афиша сверху на всю ширину, описание снизу */
 @media (max-width: 520px) {
   .card {
-    --poster-w: 38vw;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }
 </style>

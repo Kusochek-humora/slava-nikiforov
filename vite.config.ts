@@ -6,4 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [vue()],
+  // host: true — dev-сервер доступен по локальной сети (с телефона в той же Wi-Fi)
+  server: { host: true, port: 5173 },
+  preview: { host: true },
 })

@@ -62,9 +62,12 @@ a {
   color: inherit;
 }
 
+img,
+iframe {
+  max-width: 100%;
+}
 img {
   display: block;
-  max-width: 100%;
 }
 
 :focus-visible {
