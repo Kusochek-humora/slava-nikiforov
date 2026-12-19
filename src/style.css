@@ -1,0 +1,126 @@
+@font-face {
+  font-family: 'SLAVA';
+  src: url('/fonts/SOROKA.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SLAVA';
+  src: url('/fonts/Aqum.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* палитра старого сайта */
+  --teal: #0091a6;
+  --white: #ffffff;
+  --black: #000000;
+  --grey: #676868;
+  --light: #f0f0f0;
+  --youtube: #c4302b;
+
+  --font: 'SLAVA', Arial, sans-serif;
+  --pad: clamp(16px, 4vw, 56px); /* боковой отступ страницы */
+  --line: 2px; /* толщина линий плиток */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--grey);
+  font-family: var(--font);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 400; /* SOROKA — только 400 */
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4.4vw, 64px);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* кнопки: прямоугольные, лёгкое скругление, шрифт заголовков */
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.1em 0.65em;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-decoration: none;
+  text-align: center;
+  border: var(--line) solid var(--white);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn--solid {
+  background: var(--white);
+  color: var(--teal);
+}
+.btn--solid:hover,
+.btn--outline:hover {
+  background: var(--teal);
+  color: var(--white);
+}
+.btn--outline:hover {
+  background: var(--white);
+  color: var(--teal);
+}
+.btn--teal {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+.btn--teal:hover {
+  background: var(--white);
+  color: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
